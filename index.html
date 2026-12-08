@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f70">
+<title>همراه‌نو | خدمات هوشمند</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f7;color:#172b2a;font-family:Tahoma,Arial,sans-serif}
+header{background:#087f70;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+.brand{font-size:27px;font-weight:bold}
+.tag{font-size:12px;margin-top:8px;opacity:.9}
+.search{margin-top:22px;background:white;border-radius:13px;padding:14px;color:#777}
+main{padding:18px;max-width:650px;margin:auto}
+h3{font-size:17px;margin:22px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{background:white;border-radius:16px;padding:18px 12px;border:1px solid #e8eeee;text-align:center;cursor:pointer}
+.service span{font-size:29px;display:block;margin-bottom:10px}
+.service b{font-size:14px}
+.service small{display:block;color:#82908f;margin-top:7px}
+.roles{display:grid;gap:10px}
+.role{background:white;border:1px solid #e1e9e8;padding:16px;border-radius:13px;text-align:right;font-size:15px;cursor:pointer}
+button{font-family:inherit}
+.notice{background:#e2f4ef;padding:15px;border-radius:14px;color:#087f70;font-size:13px;line-height:2;margin-top:20px}
+footer{text-align:center;color:#87918f;font-size:11px;padding:25px}
+#panel{display:none;background:white;border-radius:16px;padding:18px;margin-top:18px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #dce5e3;border-radius:10px;font-family:inherit}
+.action{background:#087f70;color:white;border:0;border-radius:10px;padding:13px;width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">🌱 همراه‌نو</div>
+<div class="tag">از بابلسر، برای تمام ایران</div>
+<div class="search">🔍 جست‌وجوی خدمات، فروشگاه و کالا</div>
+</header>
+
+<main>
+<h3>سلام! به همراه‌نو خوش آمدید 👋</h3>
+<p style="font-size:13px;color:#71817f">همه خدمات روزمره، در یک اپلیکیشن</p>
+
+<h3>خدمات همراه‌نو</h3>
+<div class="grid">
+<div class="service" onclick="show('🚕 درخواست خودرو','مبدأ و مقصد خود را وارد کنید')"><span>🚕</span><b>تاکسی و خودرو</b><small>سفر درون‌شهری</small></div>
+<div class="service" onclick="show('🛵 پیک و ارسال','شرح مرسوله و آدرس را وارد کنید')"><span>🛵</span><b>پیک و ارسال</b><small>ارسال سریع کالا</small></div>
+<div class="service" onclick="show('🛒 خرید روزانه','کالاهای موردنیاز را بنویسید')"><span>🛒</span><b>خرید روزانه</b><small>خرید از فروشگاه‌ها</small></div>
+<div class="service" onclick="show('🍔 سفارش غذا','نام غذا و رستوران را وارد کنید')"><span>🍔</span><b>غذا و رستوران</b><small>سفارش آنلاین</small></div>
+<div class="service" onclick="show('🔧 خدمات منزل','خدمت موردنیاز را شرح دهید')"><span>🔧</span><b>خدمات منزل</b><small>تعمیر و نظافت</small></div>
+<div class="service" onclick="show('🛍️ فروشگاه‌ها','نام فروشگاه یا کالای موردنظر')"><span>🛍️</span><b>فروشگاه‌ها</b><small>خرید از کسب‌وکارها</small></div>
+</div>
+
+<h3>عضویت در همراه‌نو</h3>
+<div class="roles">
+<button class="role" onclick="show('👤 ثبت‌نام مشتری','نام و شماره تماس')">👤 ورود و ثبت‌نام مشتری</button>
+<button class="role" onclick="show('🏪 ثبت‌نام فروشنده','نام فروشگاه و شماره تماس')">🏪 عضویت فروشندگان</button>
+<button class="role" onclick="show('🚗 ثبت‌نام راننده','نام و شماره تماس و نوع وسیله')">🚗 عضویت رانندگان و پیک‌ها</button>
+</div>
+
+<div id="panel">
+<h3 id="panelTitle"></h3>
+<p id="panelText" style="font-size:13px;color:#71817f"></p>
+<input id="name" placeholder="نام و نام خانوادگی یا نام کسب‌وکار">
+<input id="phone" placeholder="شماره تماس" inputmode="tel">
+<textarea id="details" placeholder="توضیحات تکمیلی"></textarea>
+<button class="action" onclick="submitRequest()">ثبت درخواست آزمایشی</button>
+<p id="result" style="font-size:12px;color:#087f70"></p>
+</div>
+
+<div class="notice">
+📍 شهر شروع فعالیت: بابلسر<br>
+هدف: گسترش خدمات همراه‌نو به سراسر ایران
+</div>
+</main>
+<footer>HAMRAHNO © 2026 | همراه‌نو، همراه زندگی</footer>
+
+<script>
+function show(title,description){
+document.getElementById('panel').style.display='block';
+document.getElementById('panelTitle').innerText=title;
+document.getElementById('panelText').innerText=description;
+document.getElementById('result').innerText='';
+document.getElementById('panel').scrollIntoView({behavior:'smooth'});
+}
+function submitRequest(){
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+if(!name||!phone){
+document.getElementById('result').innerText='لطفاً نام و شماره تماس را وارد کنید.';
+return;
+}
+document.getElementById('result').innerText='درخواست آزمایشی شما در همین دستگاه ثبت شد. این نسخه هنوز به سرور متصل نیست.';
+}
+</script>
+</body>
+</html>
