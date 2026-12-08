@@ -3,94 +3,132 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f70">
 <title>همراه‌نو | خدمات هوشمند</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7f7;color:#172b2a;font-family:Tahoma,Arial,sans-serif}
-header{background:#087f70;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+body{margin:0;background:#f3f6f7;color:#263238;font-family:Tahoma,Arial,sans-serif}
+header{background:#087f70;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
 .brand{font-size:27px;font-weight:bold}
-.tag{font-size:12px;margin-top:8px;opacity:.9}
-.search{margin-top:22px;background:white;border-radius:13px;padding:14px;color:#777}
+.tag{font-size:12px;margin-top:9px}
 main{padding:18px;max-width:650px;margin:auto}
-h3{font-size:17px;margin:22px 0 13px}
+.welcome{margin:22px 0;font-size:19px;font-weight:bold}
+.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+h3{font-size:17px;margin:25px 0 13px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.service{background:white;border-radius:16px;padding:18px 12px;border:1px solid #e8eeee;text-align:center;cursor:pointer}
-.service span{font-size:29px;display:block;margin-bottom:10px}
+.service{background:white;border-radius:15px;padding:17px;text-align:center;border:1px solid #eee;cursor:pointer}
+.service span{font-size:30px;display:block;margin-bottom:9px}
 .service b{font-size:14px}
-.service small{display:block;color:#82908f;margin-top:7px}
 .roles{display:grid;gap:10px}
-.role{background:white;border:1px solid #e1e9e8;padding:16px;border-radius:13px;text-align:right;font-size:15px;cursor:pointer}
-button{font-family:inherit}
-.notice{background:#e2f4ef;padding:15px;border-radius:14px;color:#087f70;font-size:13px;line-height:2;margin-top:20px}
-footer{text-align:center;color:#87918f;font-size:11px;padding:25px}
-#panel{display:none;background:white;border-radius:16px;padding:18px;margin-top:18px}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #dce5e3;border-radius:10px;font-family:inherit}
-.action{background:#087f70;color:white;border:0;border-radius:10px;padding:13px;width:100%;margin-top:8px}
+.role{background:white;padding:17px;border-radius:13px;border:1px solid #ddd;cursor:pointer;text-align:center}
+button{background:#087f70;color:white;border:0;border-radius:10px;padding:14px;width:100%;font-size:15px;cursor:pointer;margin-top:10px}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:14px}
+.card{background:white;padding:18px;border-radius:15px;margin-top:15px}
+footer{text-align:center;color:#888;font-size:12px;padding:25px}
+small{color:#777}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">🌱 همراه‌نو</div>
-<div class="tag">از بابلسر، برای تمام ایران</div>
-<div class="search">🔍 جست‌وجوی خدمات، فروشگاه و کالا</div>
+ <div class="brand">همراه‌نو 🟢</div>
+ <div class="tag">همه خدمات، در یک همراه</div>
 </header>
 
 <main>
-<h3>سلام! به همراه‌نو خوش آمدید 👋</h3>
-<p style="font-size:13px;color:#71817f">همه خدمات روزمره، در یک اپلیکیشن</p>
+ <div class="welcome">سلام! به همراه‌نو خوش آمدید 👋</div>
 
-<h3>خدمات همراه‌نو</h3>
-<div class="grid">
-<div class="service" onclick="show('🚕 درخواست خودرو','مبدأ و مقصد خود را وارد کنید')"><span>🚕</span><b>تاکسی و خودرو</b><small>سفر درون‌شهری</small></div>
-<div class="service" onclick="show('🛵 پیک و ارسال','شرح مرسوله و آدرس را وارد کنید')"><span>🛵</span><b>پیک و ارسال</b><small>ارسال سریع کالا</small></div>
-<div class="service" onclick="show('🛒 خرید روزانه','کالاهای موردنیاز را بنویسید')"><span>🛒</span><b>خرید روزانه</b><small>خرید از فروشگاه‌ها</small></div>
-<div class="service" onclick="show('🍔 سفارش غذا','نام غذا و رستوران را وارد کنید')"><span>🍔</span><b>غذا و رستوران</b><small>سفارش آنلاین</small></div>
-<div class="service" onclick="show('🔧 خدمات منزل','خدمت موردنیاز را شرح دهید')"><span>🔧</span><b>خدمات منزل</b><small>تعمیر و نظافت</small></div>
-<div class="service" onclick="show('🛍️ فروشگاه‌ها','نام فروشگاه یا کالای موردنظر')"><span>🛍️</span><b>فروشگاه‌ها</b><small>خرید از کسب‌وکارها</small></div>
-</div>
+ <input class="search" id="search" placeholder="دنبال چه خدمتی می‌گردید؟" oninput="filterServices()">
 
-<h3>عضویت در همراه‌نو</h3>
-<div class="roles">
-<button class="role" onclick="show('👤 ثبت‌نام مشتری','نام و شماره تماس')">👤 ورود و ثبت‌نام مشتری</button>
-<button class="role" onclick="show('🏪 ثبت‌نام فروشنده','نام فروشگاه و شماره تماس')">🏪 عضویت فروشندگان</button>
-<button class="role" onclick="show('🚗 ثبت‌نام راننده','نام و شماره تماس و نوع وسیله')">🚗 عضویت رانندگان و پیک‌ها</button>
-</div>
+ <h3>خدمات همراه‌نو</h3>
+ <div class="grid" id="services">
+  <div class="service" onclick="choose('تاکسی اینترنتی')"><span>🚕</span><b>تاکسی اینترنتی</b></div>
+  <div class="service" onclick="choose('پیک و ارسال')"><span>🛵</span><b>پیک و ارسال</b></div>
+  <div class="service" onclick="choose('رستوران و غذا')"><span>🍔</span><b>رستوران و غذا</b></div>
+  <div class="service" onclick="choose('خرید از فروشگاه')"><span>🛒</span><b>خرید از فروشگاه</b></div>
+  <div class="service" onclick="choose('خدمات منزل')"><span>🛠️</span><b>خدمات منزل</b></div>
+  <div class="service" onclick="choose('پزشکی و سلامت')"><span>🩺</span><b>پزشکی و سلامت</b></div>
+  <div class="service" onclick="choose('رزرو هتل')"><span>🏨</span><b>رزرو هتل</b></div>
+  <div class="service" onclick="choose('سایر خدمات')"><span>✨</span><b>سایر خدمات</b></div>
+ </div>
 
-<div id="panel">
-<h3 id="panelTitle"></h3>
-<p id="panelText" style="font-size:13px;color:#71817f"></p>
-<input id="name" placeholder="نام و نام خانوادگی یا نام کسب‌وکار">
-<input id="phone" placeholder="شماره تماس" inputmode="tel">
-<textarea id="details" placeholder="توضیحات تکمیلی"></textarea>
-<button class="action" onclick="submitRequest()">ثبت درخواست آزمایشی</button>
-<p id="result" style="font-size:12px;color:#087f70"></p>
-</div>
+ <div class="card">
+  <h3>عضویت در همراه‌نو</h3>
+  <p><small>یکی از نقش‌های زیر را انتخاب کنید:</small></p>
+  <div class="roles">
+   <div class="role" onclick="register('مشتری')">👤 ثبت‌نام مشتری</div>
+   <div class="role" onclick="register('فروشنده')">🏪 ثبت‌نام فروشنده و مغازه‌دار</div>
+   <div class="role" onclick="register('راننده')">🚕 ثبت‌نام راننده و پیک</div>
+   <div class="role" onclick="register('ارائه‌دهنده خدمات')">🔧 ثبت‌نام ارائه‌دهنده خدمات</div>
+  </div>
+ </div>
 
-<div class="notice">
-📍 شهر شروع فعالیت: بابلسر<br>
-هدف: گسترش خدمات همراه‌نو به سراسر ایران
-</div>
+ <div class="card" id="formArea" style="display:none">
+  <h3 id="formTitle">ثبت‌نام</h3>
+  <form onsubmit="submitForm(event)">
+   <input id="name" placeholder="نام و نام خانوادگی" required>
+   <input id="phone" placeholder="شماره موبایل" type="tel" required>
+   <input id="city" placeholder="شهر محل فعالیت" value="بابلسر" required>
+   <div id="extra"></div>
+   <button type="submit">ثبت اطلاعات</button>
+  </form>
+  <p id="message"></p>
+ </div>
+
+ <div class="card">
+  <h3>📍 شهر شروع فعالیت</h3>
+  <p>بابلسر، مازندران</p>
+  <small>همراه‌نو؛ شروع از بابلسر، توسعه در سراسر ایران</small>
+ </div>
 </main>
-<footer>HAMRAHNO © 2026 | همراه‌نو، همراه زندگی</footer>
+
+<footer>
+همراه‌نو HAMRAHNO<br>
+تمام حقوق محفوظ است
+</footer>
 
 <script>
-function show(title,description){
-document.getElementById('panel').style.display='block';
-document.getElementById('panelTitle').innerText=title;
-document.getElementById('panelText').innerText=description;
-document.getElementById('result').innerText='';
-document.getElementById('panel').scrollIntoView({behavior:'smooth'});
+let selectedRole='';
+
+function choose(service){
+ alert('خدمت انتخاب‌شده: '+service+'\nبه‌زودی امکان سفارش فعال می‌شود.');
 }
-function submitRequest(){
-let name=document.getElementById('name').value.trim();
-let phone=document.getElementById('phone').value.trim();
-if(!name||!phone){
-document.getElementById('result').innerText='لطفاً نام و شماره تماس را وارد کنید.';
-return;
+
+function register(role){
+ selectedRole=role;
+ document.getElementById('formArea').style.display='block';
+ document.getElementById('formTitle').innerText='ثبت‌نام '+role;
+ document.getElementById('extra').innerHTML=
+ role==='فروشنده'?
+ '<input placeholder="نام فروشگاه">'+
+ '<input placeholder="نوع فعالیت فروشگاه">':
+ role==='راننده'?
+ '<input placeholder="نوع وسیله نقلیه">'+
+ '<input placeholder="شماره پلاک">':'';
+ document.getElementById('message').innerText='';
+ document.getElementById('formArea').scrollIntoView({behavior:'smooth'});
 }
-document.getElementById('result').innerText='درخواست آزمایشی شما در همین دستگاه ثبت شد. این نسخه هنوز به سرور متصل نیست.';
+
+function submitForm(e){
+ e.preventDefault();
+ let data={
+ role:selectedRole,
+ name:document.getElementById('name').value,
+ phone:document.getElementById('phone').value,
+ city:document.getElementById('city').value
+ };
+ let list=JSON.parse(localStorage.getItem('hamrahno_demo')||'[]');
+ list.push(data);
+ localStorage.setItem('hamrahno_demo',JSON.stringify(list));
+ document.getElementById('message').innerText=
+ 'اطلاعات در این دستگاه ذخیره شد. این ثبت‌نام آزمایشی است.';
+}
+
+function filterServices(){
+ let q=document.getElementById('search').value.trim();
+ document.querySelectorAll('.service').forEach(el=>{
+ el.style.display=el.innerText.includes(q)?'block':'none';
+ });
 }
 </script>
 </body>
